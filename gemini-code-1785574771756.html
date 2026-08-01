@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALAJI PG - Dehradun</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#FFC700',
+                        brandDark: '#121212',
+                        brandCard: '#1E1E1E',
+                        brandBorder: '#2A2A2A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #121212; color: #FFFFFF; font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-[#181818] border-b border-brandBorder px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('landing')">
+            <div class="bg-brandYellow text-black font-bold p-2 rounded-lg flex items-center justify-center w-10 h-10">
+                🏢
+            </div>
+            <div>
+                <h1 class="font-extrabold text-lg tracking-wide text-white leading-tight">BALAJI PG</h1>
+                <p class="text-xs text-gray-400">Dehradun</p>
+            </div>
+        </div>
+        <div id="navRight" class="flex items-center space-x-2">
+            <!-- Dynamic button injected by JS -->
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-md w-full mx-auto p-4 space-y-4">
+
+        <!-- 1. LANDING PAGE -->
+        <div id="view-landing" class="space-y-6 pt-4">
+            <div class="inline-block bg-[#1E2510] border border-brandYellow/30 text-brandYellow text-xs px-3 py-1 rounded-full font-semibold">
+                • 11 Rooms · Managed Simply
+            </div>
+            
+            <h1 class="text-4xl font-extrabold leading-tight">
+                A PG that runs itself.<br>
+                <span class="text-brandYellow">You just track it.</span>
+            </h1>
+            
+            <p class="text-gray-400 text-sm">
+                Manage members, rooms, dues, and receipts from one dashboard. Students register with their unique code and pay online.
+            </p>
+
+            <div class="space-y-3 pt-2">
+                <button onclick="switchView('student-login')" class="w-full bg-brandYellow hover:bg-yellow-400 text-black font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-base transition">
+                    <span>🎓 Student Portal</span>
+                    <span>→</span>
+                </button>
+                <button onclick="switchView('admin-login')" class="w-full bg-brandCard hover:bg-[#252525] border border-brandBorder text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-base transition">
+                    <span>🛡️ Admin Login</span>
+                </button>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-2 gap-3 pt-4">
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl space-y-1">
+                    <div class="text-brandYellow text-xl">🏠</div>
+                    <h3 class="font-bold text-sm">11 Rooms</h3>
+                    <p class="text-xs text-gray-400">3 beds per room (33 total capacity).</p>
+                </div>
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl space-y-1">
+                    <div class="text-brandYellow text-xl">🔑</div>
+                    <h3 class="font-bold text-sm">8-Char Code</h3>
+                    <p class="text-xs text-gray-400">Unique code for student registration.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. STUDENT LOGIN / REGISTER -->
+        <div id="view-student-login" class="hidden space-y-5 pt-4">
+            <div class="flex border-b border-brandBorder pb-2 space-x-4">
+                <button id="tab-login" onclick="toggleAuthTab('login')" class="text-brandYellow font-bold border-b-2 border-brandYellow pb-1 text-sm">Sign In</button>
+                <button id="tab-register" onclick="toggleAuthTab('register')" class="text-gray-400 font-bold pb-1 text-sm">Create Account (With Code)</button>
+            </div>
+
+            <!-- Student Login Form -->
+            <form id="form-student-login" onsubmit="handleStudentLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Email</label>
+                    <input type="email" id="login-email" required placeholder="student@gmail.com" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Password</label>
+                    <input type="password" id="login-pass" required placeholder="••••••••" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <button type="submit" class="w-full bg-brandYellow text-black font-bold py-3 rounded-lg hover:bg-yellow-400 transition">Log In to Dashboard</button>
+            </form>
+
+            <!-- Student Register Form -->
+            <form id="form-student-register" onsubmit="handleStudentRegister(event)" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Your Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="Harish Kumar" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="harish@gmail.com" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Password</label>
+                    <input type="password" id="reg-pass" required placeholder="Create Password" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-brandYellow mb-1">8-Character Unique Code (From Admin)</label>
+                    <input type="text" id="reg-code" maxlength="8" required placeholder="e.g. 1FM7GX94" class="w-full bg-[#1A1A1A] border border-brandYellow rounded-lg p-3 text-white text-sm uppercase tracking-widest font-mono focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-brandYellow text-black font-bold py-3 rounded-lg hover:bg-yellow-400 transition">Verify Code & Create Account</button>
+            </form>
+        </div>
+
+        <!-- 3. ADMIN LOGIN -->
+        <div id="view-admin-login" class="hidden space-y-4 pt-4">
+            <h2 class="text-xl font-bold">Admin Portal Login</h2>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Admin Email</label>
+                    <input type="email" id="admin-email" required placeholder="balajipg@gmail.com" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Admin Security Passcode</label>
+                    <input type="password" id="admin-code" required placeholder="Enter Balaji@200257" class="w-full bg-[#1A1A1A] border border-brandBorder rounded-lg p-3 text-white text-sm focus:border-brandYellow outline-none">
+                </div>
+                <button type="submit" class="w-full bg-brandYellow text-black font-bold py-3 rounded-lg hover:bg-yellow-400 transition">Access Admin Console</button>
+            </form>
+        </div>
+
+        <!-- 4. STUDENT DASHBOARD -->
+        <div id="view-student-dash" class="hidden space-y-4">
+            <div class="bg-brandCard border border-brandBorder rounded-2xl p-5 space-y-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Your Room</p>
+                        <p class="text-5xl font-black text-brandYellow" id="s-room-num">#7</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-400">Your Code</p>
+                        <span class="inline-block bg-[#111] border border-brandBorder font-mono font-bold text-xs px-2 py-1 rounded text-gray-200 mt-1" id="s-code">1FM7GX94</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-brandBorder text-xs">
+                    <div>
+                        <p class="text-gray-400">Joined</p>
+                        <p class="font-semibold text-white" id="s-joined">2026-08-01</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400">Monthly Fee</p>
+                        <p class="font-semibold text-white">₹8,000</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Due Card -->
+            <div class="bg-brandCard border border-red-900/50 rounded-2xl p-5 space-y-1">
+                <p class="text-xs text-gray-400 uppercase tracking-wider">Total Due</p>
+                <p class="text-4xl font-extrabold text-red-500" id="s-total-due">₹8,000</p>
+                <p class="text-xs text-gray-400" id="s-due-sub">1 month rent pending</p>
+            </div>
+
+            <!-- How to Pay -->
+            <div class="bg-brandCard border border-brandYellow/40 rounded-2xl p-5 space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-brandYellow text-lg font-bold">₹</span>
+                    <h3 class="font-bold text-white text-base">How to Pay</h3>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-400 mb-1">UPI ID</p>
+                    <div class="bg-[#111] border border-brandBorder rounded-lg p-3 font-mono text-center text-sm text-gray-300" id="s-upi-id">
+                        Not set — contact admin
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-400 mb-2">SCAN QR</p>
+                    <div class="bg-[#111] border border-dashed border-brandBorder rounded-xl p-6 flex flex-col items-center justify-center min-h-[140px]" id="s-qr-box">
+                        <span class="text-gray-500 text-sm">No QR set — contact admin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roommates -->
+            <div class="bg-brandCard border border-brandBorder rounded-2xl p-5 space-y-2">
+                <div class="flex items-center space-x-2">
+                    <span class="text-brandYellow">👥</span>
+                    <h3 class="font-bold text-white text-base">Roommates</h3>
+                </div>
+                <p class="text-xs text-gray-400 italic" id="s-roommates">You have the room to yourself for now.</p>
+            </div>
+        </div>
+
+        <!-- 5. ADMIN DASHBOARD -->
+        <div id="view-admin-dash" class="hidden space-y-5">
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl">
+                    <p class="text-xs text-gray-400">TOTAL MEMBERS</p>
+                    <p class="text-3xl font-black text-white mt-1" id="a-m-count">1</p>
+                    <p class="text-xs text-gray-500">33 beds capacity</p>
+                </div>
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl">
+                    <p class="text-xs text-gray-400">ROOMS</p>
+                    <p class="text-3xl font-black text-white mt-1">11</p>
+                    <p class="text-xs text-gray-500">3 beds each</p>
+                </div>
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl">
+                    <p class="text-xs text-gray-400">PAID THIS MONTH</p>
+                    <p class="text-3xl font-black text-white mt-1" id="a-paid-count">0</p>
+                </div>
+                <div class="bg-brandCard border border-brandBorder p-4 rounded-xl">
+                    <p class="text-xs text-gray-400">TOTAL PENDING</p>
+                    <p class="text-3xl font-black text-brandYellow mt-1" id="a-pending-amt">₹8,000</p>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex space-x-2 border-b border-brandBorder pb-2">
+                <button onclick="switchAdminTab('add')" id="atab-add" class="bg-brandYellow text-black font-bold px-3 py-1.5 rounded-lg text-xs">Add Student</button>
+                <button onclick="switchAdminTab('rooms')" id="atab-rooms" class="bg-brandCard text-white font-bold px-3 py-1.5 rounded-lg text-xs">11 Rooms</button>
+                <button onclick="switchAdminTab('settings')" id="atab-settings" class="bg-brandCard text-white font-bold px-3 py-1.5 rounded-lg text-xs">UPI & Settings</button>
+            </div>
+
+            <!-- Admin Tab 1: Add Student -->
+            <div id="atab-view-add" class="bg-brandCard border border-brandBorder p-4 rounded-xl space-y-3">
+                <h3 class="font-bold text-sm text-brandYellow">Add New Student & Generate 8-Char Code</h3>
+                <form onsubmit="handleAddStudent(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Student Name</label>
+                        <input type="text" id="add-s-name" required placeholder="Enter Full Name" class="w-full bg-[#111] border border-brandBorder rounded p-2 text-sm text-white focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Select Room (1-11)</label>
+                            <select id="add-s-room" class="w-full bg-[#111] border border-brandBorder rounded p-2 text-sm text-white focus:outline-none">
+                                <option value="1">Room 1</option><option value="2">Room 2</option><option value="3">Room 3</option>
+                                <option value="4">Room 4</option><option value="5">Room 5</option><option value="6">Room 6</option>
+                                <option value="7" selected>Room 7</option><option value="8">Room 8</option><option value="9">Room 9</option>
+                                <option value="10">Room 10</option><option value="11">Room 11</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Monthly Fee</label>
+                            <input type="text" value="₹8,000" disabled class="w-full bg-[#222] border border-brandBorder rounded p-2 text-sm text-gray-400">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brandYellow text-black font-bold py-2 rounded text-sm hover:bg-yellow-400">Save & Generate Code</button>
+                </form>
+
+                <div id="code-output" class="hidden bg-[#111] border border-brandYellow p-3 rounded-lg text-center space-y-1">
+                    <p class="text-xs text-gray-400">Generated Unique Code:</p>
+                    <p class="text-2xl font-mono font-bold text-brandYellow" id="out-code">1FM7GX94</p>
+                </div>
+            </div>
+
+            <!-- Admin Tab 2: 11 Rooms Grid -->
+            <div id="atab-view-rooms" class="hidden space-y-3">
+                <div id="rooms-list-grid" class="space-y-2"></div>
+            </div>
+
+            <!-- Admin Tab 3: UPI & Settings -->
+            <div id="atab-view-settings" class="hidden bg-brandCard border border-brandBorder p-4 rounded-xl space-y-4">
+                <h3 class="font-bold text-sm text-brandYellow">Payment Configuration</h3>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Your UPI ID</label>
+                    <input type="text" id="set-upi" placeholder="balaji@upi" class="w-full bg-[#111] border border-brandBorder rounded p-2 text-sm text-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Payment QR Code Image URL</label>
+                    <input type="text" id="set-qr" placeholder="https://..." class="w-full bg-[#111] border border-brandBorder rounded p-2 text-sm text-white focus:outline-none">
+                </div>
+                <button onclick="saveAdminSettings()" class="w-full bg-brandYellow text-black font-bold py-2 rounded text-sm">Save Payment Settings</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let state = {
+            upiId: '',
+            qrUrl: '',
+            students: [
+                { id: '1', name: 'Harish', email: 'harish@gmail.com', pass: '123456', code: '1FM7GX94', room: 7, fee: 8000, rentPaid: false, joined: '2026-08-01' }
+            ]
+        };
+
+        let currentStudent = null;
+
+        function switchView(viewId) {
+            ['landing', 'student-login', 'admin-login', 'student-dash', 'admin-dash'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            const navRight = document.getElementById('navRight');
+            if (viewId === 'student-dash' || viewId === 'admin-dash') {
+                navRight.innerHTML = `<button onclick="switchView('landing')" class="text-xs text-gray-400 hover:text-white flex items-center space-x-1"><span>↳</span><span>Log out</span></button>`;
+            } else {
+                navRight.innerHTML = '';
+            }
+
+            if (viewId === 'admin-dash') renderAdminDashboard();
+            if (viewId === 'student-dash') renderStudentDashboard();
+        }
+
+        function toggleAuthTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('form-student-login').classList.remove('hidden');
+                document.getElementById('form-student-register').classList.add('hidden');
+                document.getElementById('tab-login').className = "text-brandYellow font-bold border-b-2 border-brandYellow pb-1 text-sm";
+                document.getElementById('tab-register').className = "text-gray-400 font-bold pb-1 text-sm";
+            } else {
+                document.getElementById('form-student-login').classList.add('hidden');
+                document.getElementById('form-student-register').classList.remove('hidden');
+                document.getElementById('tab-register').className = "text-brandYellow font-bold border-b-2 border-brandYellow pb-1 text-sm";
+                document.getElementById('tab-login').className = "text-gray-400 font-bold pb-1 text-sm";
+            }
+        }
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            const found = state.students.find(s => s.email === email && s.pass === pass);
+            if (found) {
+                currentStudent = found;
+                switchView('student-dash');
+            } else {
+                alert('Invalid Email or Password!');
+            }
+        }
+
+        function handleStudentRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+            const code = document.getElementById('reg-code').value.toUpperCase();
+
+            const match = state.students.find(s => s.code === code);
+            if (match) {
+                match.name = name;
+                match.email = email;
+                match.pass = pass;
+                currentStudent = match;
+                alert('Account verified and created successfully!');
+                switchView('student-dash');
+            } else {
+                alert('Invalid Code! Ask admin for your 8-character unique code.');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-code').value;
+            if (pass === 'Balaji@200257') {
+                switchView('admin-dash');
+            } else {
+                alert('Invalid Admin Code!');
+            }
+        }
+
+        function generateCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "";
+            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            return code;
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('add-s-name').value;
+            const room = parseInt(document.getElementById('add-s-room').value);
+            const code = generateCode();
+
+            const newS = {
+                id: Date.now().toString(),
+                name, email: '', pass: '', code, room, fee: 8000,
+                rentPaid: false, joined: new Date().toISOString().split('T')[0]
+            };
+
+            state.students.push(newS);
+            document.getElementById('out-code').innerText = code;
+            document.getElementById('code-output').classList.remove('hidden');
+            renderAdminDashboard();
+        }
+
+        function switchAdminTab(tab) {
+            ['add', 'rooms', 'settings'].forEach(t => {
+                document.getElementById(`atab-view-${t}`).classList.add('hidden');
+                document.getElementById(`atab-${t}`).className = "bg-brandCard text-white font-bold px-3 py-1.5 rounded-lg text-xs";
+            });
+            document.getElementById(`atab-view-${tab}`).classList.remove('hidden');
+            document.getElementById(`atab-${tab}`).className = "bg-brandYellow text-black font-bold px-3 py-1.5 rounded-lg text-xs";
+        }
+
+        function saveAdminSettings() {
+            state.upiId = document.getElementById('set-upi').value;
+            state.qrUrl = document.getElementById('set-qr').value;
+            alert('Settings saved!');
+        }
+
+        function renderStudentDashboard() {
+            if (!currentStudent) return;
+            document.getElementById('s-room-num').innerText = `#${currentStudent.room}`;
+            document.getElementById('s-code').innerText = currentStudent.code;
+            document.getElementById('s-joined').innerText = currentStudent.joined;
+
+            if (state.upiId) document.getElementById('s-upi-id').innerText = state.upiId;
+            if (state.qrUrl) document.getElementById('s-qr-box').innerHTML = `<img src="${state.qrUrl}" alt="UPI QR" class="w-32 h-32 object-contain">`;
+
+            const roommates = state.students.filter(s => s.room === currentStudent.room && s.id !== currentStudent.id);
+            document.getElementById('s-roommates').innerText = roommates.length > 0 ? roommates.map(r => r.name).join(', ') : 'You have the room to yourself for now.';
+        }
+
+        function renderAdminDashboard() {
+            document.getElementById('a-m-count').innerText = state.students.length;
+            const paid = state.students.filter(s => s.rentPaid).length;
+            document.getElementById('a-paid-count').innerText = paid;
+            document.getElementById('a-pending-amt').innerText = `₹${((state.students.length - paid) * 8000).toLocaleString('en-IN')}`;
+
+            const grid = document.getElementById('rooms-list-grid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 11; i++) {
+                const occupants = state.students.filter(s => s.room === i);
+                let occHtml = occupants.length > 0 
+                    ? occupants.map(s => `<div class="text-xs text-white">${s.name} (${s.code}) - <button onclick="toggleRent('${s.id}')" class="text-brandYellow underline">${s.rentPaid ? 'Paid' : 'Mark Paid'}</button></div>`).join('')
+                    : `<span class="text-xs text-gray-500 italic">Vacant</span>`;
+
+                grid.innerHTML += `
+                    <div class="bg-brandCard border border-brandBorder p-3 rounded-lg flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-brandYellow text-sm">ROOM #${i}</span>
+                            <div class="mt-1">${occHtml}</div>
+                        </div>
+                        <span class="text-xs bg-[#111] px-2 py-1 rounded text-gray-400">${occupants.length}/3</span>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleRent(id) {
+            const st = state.students.find(s => s.id === id);
+            if (st) {
+                st.rentPaid = !st.rentPaid;
+                renderAdminDashboard();
+            }
+        }
+
+        switchView('landing');
+    </script>
+</body>
+</html>
